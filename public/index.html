@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ampixcel Dashboard</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    #output { white-space: pre-wrap; margin-top: 20px; padding: 10px; border: 1px solid #aaa; }
+  </style>
+</head>
+<body>
+  <h2>Ampixcel AI Dashboard</h2>
+  <input id="inp" style="width:300px" placeholder="Type your prompt"/>
+  <button onclick="send()">Send</button>
+  <div id="output"></div>
+
+  <script>
+    async function send() {
+      const prompt = document.getElementById("inp").value;
+      const res = await fetch('/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
